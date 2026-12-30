@@ -1,0 +1,17 @@
+# Minutes on a laptop CPU. Checks the plumbing; too small to interpret.
+seed: 0
+d_in: 8
+n: [64, 128]
+teachers: 1
+draws: 4
+fit_draws: 8
+sigmas: [0.1, 0.5]
+delta_grid: [0.1, 0.5, 2.0]
+bootstrap: 50
+max_parallel: 48
+classes:
+  - {model: linear, d_in: 8}
+  - {model: mlp, widths: [8]}
+  - {model: transformer, widths: [8], tokens: 2, heads: 2}
+ascent: {steps: 300, lr: 0.02, restarts: 2}
+erm: {steps: 500, lr: 0.02, restarts: 2}
