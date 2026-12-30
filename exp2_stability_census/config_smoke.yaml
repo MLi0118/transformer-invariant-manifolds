@@ -1,0 +1,19 @@
+# Checks the plumbing on random toy models (made by run_smoke.sh). The numbers mean nothing.
+tokenizer: toy/tokenizer
+text: {file: toy/text.txt}
+runs:
+  - {name: run0, size: small, path: toy/run0, steps: [0, 90, 1000]}
+  - {name: run1, size: small, path: toy/run1, steps: [0, 90, 1000]}
+  - {name: run2, size: small, path: toy/run2, steps: [0, 90, 1000]}
+  - {name: neo, size: reference, path: toy/neo}
+seed: 0
+anchors: 6
+anchor_lengths: [12, 32]
+r: 4
+prompts: 6
+prompt_length: 24
+path_points: 13
+path_tolerance: 0.10
+lanczos_steps: 60
+chunk: 4
+keep_downloads: false

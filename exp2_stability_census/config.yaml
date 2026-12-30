@@ -1,0 +1,37 @@
+# 10 independent GPT-2 runs x 12 training steps = 120 networks, plus 7 reference networks.
+tokenizer: gpt2                 # all models below use this vocabulary
+text: {dataset: Salesforce/wikitext, config: wikitext-103-raw-v1, split: validation}
+# text: {file: my_text.txt}     # alternative: any plain text file
+
+steps: &steps [0, 50, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 400000]   # nearest saved step is used
+runs:
+  - {name: alias,       size: small,  path: stanford-crfm/alias-gpt2-small-x21,        steps: *steps}
+  - {name: battlestar,  size: small,  path: stanford-crfm/battlestar-gpt2-small-x49,   steps: *steps}
+  - {name: caprica,     size: small,  path: stanford-crfm/caprica-gpt2-small-x81,      steps: *steps}
+  - {name: darkmatter,  size: small,  path: stanford-crfm/darkmatter-gpt2-small-x343,  steps: *steps}
+  - {name: expanse,     size: small,  path: stanford-crfm/expanse-gpt2-small-x777,     steps: *steps}
+  - {name: arwen,       size: medium, path: stanford-crfm/arwen-gpt2-medium-x21,       steps: *steps}
+  - {name: beren,       size: medium, path: stanford-crfm/beren-gpt2-medium-x49,       steps: *steps}
+  - {name: celebrimbor, size: medium, path: stanford-crfm/celebrimbor-gpt2-medium-x81, steps: *steps}
+  - {name: durin,       size: medium, path: stanford-crfm/durin-gpt2-medium-x343,      steps: *steps}
+  - {name: eowyn,       size: medium, path: stanford-crfm/eowyn-gpt2-medium-x777,      steps: *steps}
+  # reference networks: only a final checkpoint each
+  - {name: openai-gpt2,        size: reference, path: gpt2}
+  - {name: openai-gpt2-medium, size: reference, path: gpt2-medium}
+  - {name: tinystories-1m,  size: reference, path: roneneldan/TinyStories-1M,  text: &ts {dataset: roneneldan/TinyStories, split: validation}}
+  - {name: tinystories-3m,  size: reference, path: roneneldan/TinyStories-3M,  text: *ts}
+  - {name: tinystories-8m,  size: reference, path: roneneldan/TinyStories-8M,  text: *ts}
+  - {name: tinystories-28m, size: reference, path: roneneldan/TinyStories-28M, text: *ts}
+  - {name: tinystories-33m, size: reference, path: roneneldan/TinyStories-33M, text: *ts}
+
+seed: 0
+anchors: 50
+anchor_lengths: [12, 64, 256]   # prompt lengths n for the stability numbers
+r: 16                           # PCA dimension for the paper's q^P
+prompts: 32                     # real prompts for the path and Theorem 6 parts
+prompt_length: 64
+path_points: 13                 # t from 0.001 to 1
+path_tolerance: 0.10            # the local prediction "holds" while its relative error is below this
+lanczos_steps: 100
+chunk: 16                       # anchors handled at once; lower it if a GPU runs out of memory
+keep_downloads: false           # false: each checkpoint is deleted after it has been measured

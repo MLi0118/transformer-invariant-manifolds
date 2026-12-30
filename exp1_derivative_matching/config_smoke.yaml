@@ -1,0 +1,15 @@
+# Checks the plumbing on random toy models (made by run_smoke.sh). The numbers mean nothing.
+models:
+  - {name: toy-neo, path: toy/neo, r: [4, full]}
+  - {name: toy-gpt2, path: toy/gpt2, r: [4, full]}
+seeds: [0]
+n: 12
+prompts_file: null
+per_family: 8
+families: {train: 20, val: 5, test: 5}
+anchors: {train: 60, val: 20, test: 20}
+ridge: 0.001
+thresholds: [0.01, 0.05, 0.20]
+nearby_scales: [0.03, 0.3]
+joint: {lambdas: [0, 0.1, 1], steps: 300, lr: 0.01, batch_anchors: 32, threshold: 0.01, rollout_slack: 0.10}
+single_anchor: {count: 6, steps: 300, lr: 0.003}

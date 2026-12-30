@@ -1,0 +1,24 @@
+# Three models x their r values x three seeds = 33 jobs.
+models:
+  - {name: tinystories-1m, path: roneneldan/TinyStories-1M, r: [16, 32, full]}     # full = d - 1, the whole centered space
+  - {name: tinystories-3m, path: roneneldan/TinyStories-3M, r: [16, 32, 64, full]}
+  - {name: gpt2-small, path: gpt2, r: [16, 32, 64, 128]}
+seeds: [0, 1, 2]              # each seed redraws the family split, the anchors and the training noise
+n: 12                         # tokens per prompt, as in the paper
+prompts_file: null            # your own prompts: JSONL rows {"family": ..., "text": ...}. null = built-in templates
+per_family: 24
+families: {train: 20, val: 5, test: 5}
+
+anchors: {train: 500, val: 100, test: 100}     # upper limits; no token id is shared between the three groups
+ridge: 0.001
+thresholds: [0.01, 0.025, 0.05, 0.10, 0.20]    # the paper's grid
+nearby_scales: [0.03, 0.1, 0.3]                # extra training states this far from consensus toward a real prompt
+
+joint:
+  lambdas: [0, 0.01, 0.1, 1, 10]
+  steps: 3000
+  lr: 0.001
+  batch_anchors: 128
+  threshold: 0.01             # coefficients (standardized) below this are zeroed halfway. 0 = dense
+  rollout_slack: 0.10         # the chosen lambda may cost at most this much validation rollout error
+single_anchor: {count: 12, steps: 1500, lr: 0.001}
